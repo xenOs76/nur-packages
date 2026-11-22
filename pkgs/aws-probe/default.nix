@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0yn569v75kaflg43k7knndlhwqrsx1m66wpg3gmijbzwsgbhp16b";
-    aarch64-linux = "0vki93agl6sxhvn43fyxpynqdw10sng7hdwcvgb39hhxjcmj00qb";
-    x86_64-darwin = "1i18vj42q2idjwcyh12yfp55m28lr6j256cgibnj7ipk8493l3h5";
-    aarch64-darwin = "0zpfjdhgqibpns67nd4dphdh991176kvbf3jmmrvndi6qzfc7qh3";
+    x86_64-linux = "03m4wxklxz1p9y7p7jxb5sjr8y8sqy4ajqxxsibammraynjlswvh";
+    aarch64-linux = "09nr9cbd0b7327cw3i134nj3dzrifila0jr4bybzicmfsdyqhy9h";
+    x86_64-darwin = "0fa8jp5mxj5dh2gsn4p0mhmvhrh3xmikpjkisfh8bqac07za55kk";
+    aarch64-darwin = "0lf5jflrbr2qimnvyc2vv5qryawv8fmvji9979nza098iky1bvxx";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/xenos76/aws-probe/releases/download/0.3.1/aws-probe_0.3.1_Linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/xenos76/aws-probe/releases/download/0.3.1/aws-probe_0.3.1_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/xenos76/aws-probe/releases/download/0.3.1/aws-probe_0.3.1_Darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/xenos76/aws-probe/releases/download/0.3.1/aws-probe_0.3.1_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/xenos76/aws-probe/releases/download/0.3.2/aws-probe_0.3.2_Linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/xenos76/aws-probe/releases/download/0.3.2/aws-probe_0.3.2_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/xenos76/aws-probe/releases/download/0.3.2/aws-probe_0.3.2_Darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/xenos76/aws-probe/releases/download/0.3.2/aws-probe_0.3.2_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "aws-probe";
-  version = "0.3.1";
+  version = "0.3.2";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -35,12 +35,14 @@ stdenvNoCC.mkDerivation {
   nativeBuildInputs = [ installShellFiles ];
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/bin
     cp -vr ./aws-probe $out/bin/aws-probe
     installShellCompletion --cmd aws-probe \
     --bash <($out/bin/aws-probe completion bash) \
     --fish <($out/bin/aws-probe completion fish) \
     --zsh <($out/bin/aws-probe completion zsh)
+    runHook postInstall
   '';
 
   meta = {
