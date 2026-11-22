@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0192cbggxj2834lvzgj5dyjfbpma6gp7s0lbln3am2vb6hh2xr2p";
-    aarch64-linux = "171nr5zzd0yn868ycyl61aypr8l43wh17nk35b4wdpvp052fsd2z";
-    x86_64-darwin = "1zjd6l5nfyibj60805x4pmc9x0pn3h763qwlj61y35nn60mr6k90";
-    aarch64-darwin = "1b9klx8jyl3qiall2z506m2vxjs5ykwx41jr9gqi6412mfz5l25s";
+    x86_64-linux = "0ygjisfihy2hyv6wx1kfpipabzgik8sjlq5zyhv6ihp92i6whhvp";
+    aarch64-linux = "029vnv31gwsmnr4czzwwsw6jvjb7y869nlk7grc0qddcjzvvagz1";
+    x86_64-darwin = "0jy0mq7pyym66k66n56sys6417hwinrza4klhxwbymms2grlrvbb";
+    aarch64-darwin = "05b382vl3iqvscgyw306w0svqg6qxhy13b4aaibaw6smxrc7znjx";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/xenos76/https-wrench/releases/download/0.17.1/https-wrench_0.17.1_Linux_x86_64.tar.gz";
-    aarch64-linux = "https://github.com/xenos76/https-wrench/releases/download/0.17.1/https-wrench_0.17.1_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/xenos76/https-wrench/releases/download/0.17.1/https-wrench_0.17.1_Darwin_x86_64.tar.gz";
-    aarch64-darwin = "https://github.com/xenos76/https-wrench/releases/download/0.17.1/https-wrench_0.17.1_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/xenos76/https-wrench/releases/download/0.17.2/https-wrench_0.17.2_Linux_x86_64.tar.gz";
+    aarch64-linux = "https://github.com/xenos76/https-wrench/releases/download/0.17.2/https-wrench_0.17.2_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/xenos76/https-wrench/releases/download/0.17.2/https-wrench_0.17.2_Darwin_x86_64.tar.gz";
+    aarch64-darwin = "https://github.com/xenos76/https-wrench/releases/download/0.17.2/https-wrench_0.17.2_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "https-wrench";
-  version = "0.17.1";
+  version = "0.17.2";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
