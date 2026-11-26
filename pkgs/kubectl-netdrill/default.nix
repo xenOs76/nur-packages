@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0nsc7rkfkxhc6yga8cgqvgf17h80r4n89rwf26yawrli33fyg42j";
-    aarch64-linux = "1c4sahzxnxk2blvpz7pcwc93wybghp0131r3hz0i6hv5x7vgmwbz";
-    x86_64-darwin = "16xa5yhqkmpa5gd4xfya4fz0a69hvvmvl997qsz78niawi9k1qdi";
-    aarch64-darwin = "1zkmq7ia436d9cmyrj6vq5czc4mq2p6jl9xdld1c292j4027xkdc";
+    x86_64-linux = "15s94hywa3wx2d86zkaz1v38igjmv7050nbzhn6x67kssbq64zv6";
+    aarch64-linux = "1zcbxrmy6s4fv9m75bdywm5lcpqvi8jjy364wdvrcckd1b480zww";
+    x86_64-darwin = "1fyj23asgqvkvrhc19d75sadglldh7zfsaj82371p9jp5qdkbxaj";
+    aarch64-darwin = "182587cb4gbhwn5m2fabiswaqq573y75ysvwc9cpawy9j85wbgcf";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.0/kubectl-netdrill_0.3.0_Linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.0/kubectl-netdrill_0.3.0_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.0/kubectl-netdrill_0.3.0_Darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.0/kubectl-netdrill_0.3.0_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.1/kubectl-netdrill_0.3.1_Linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.1/kubectl-netdrill_0.3.1_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.1/kubectl-netdrill_0.3.1_Darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.1/kubectl-netdrill_0.3.1_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "kubectl-netdrill";
-  version = "0.3.0";
+  version = "0.3.1";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
