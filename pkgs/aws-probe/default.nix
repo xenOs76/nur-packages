@@ -9,22 +9,20 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "03m4wxklxz1p9y7p7jxb5sjr8y8sqy4ajqxxsibammraynjlswvh";
-    aarch64-linux = "09nr9cbd0b7327cw3i134nj3dzrifila0jr4bybzicmfsdyqhy9h";
-    x86_64-darwin = "0fa8jp5mxj5dh2gsn4p0mhmvhrh3xmikpjkisfh8bqac07za55kk";
-    aarch64-darwin = "0lf5jflrbr2qimnvyc2vv5qryawv8fmvji9979nza098iky1bvxx";
+    x86_64-linux = "0mwbwapr05y6saw5xsd2vlrc7vjb4j848z6dbc6phb0yxwy932pp";
+    aarch64-linux = "1na7a29bsl10v31z108p32w8cc7svl0cv8d5zf1zd9zldaadjrkn";
+    aarch64-darwin = "1d6p4y64z0k257kx23jgfzxc12i0c7qmiy63f68ck66w2fcqvd4c";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/xenos76/aws-probe/releases/download/0.3.2/aws-probe_0.3.2_Linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/xenos76/aws-probe/releases/download/0.3.2/aws-probe_0.3.2_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/xenos76/aws-probe/releases/download/0.3.2/aws-probe_0.3.2_Darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/xenos76/aws-probe/releases/download/0.3.2/aws-probe_0.3.2_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/xenos76/aws-probe/releases/download/0.3.3/aws-probe_0.3.3_Linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/xenos76/aws-probe/releases/download/0.3.3/aws-probe_0.3.3_Linux_arm64.tar.gz";
+    aarch64-darwin = "https://github.com/xenos76/aws-probe/releases/download/0.3.3/aws-probe_0.3.3_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "aws-probe";
-  version = "0.3.2";
+  version = "0.3.3";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -55,7 +53,6 @@ stdenvNoCC.mkDerivation {
     platforms = [
       "aarch64-darwin"
       "aarch64-linux"
-      "x86_64-darwin"
       "x86_64-linux"
     ];
   };
