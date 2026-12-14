@@ -9,22 +9,20 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1nqdvhsb337871zidl34wkhc06aivckkqwggyna9fzjyns0x1b0h";
-    aarch64-linux = "0fdnrnr0qj9xghslg4rd8yiqgx3i4kg54wz0iqljpnzg3cp296pa";
-    x86_64-darwin = "0rs82893cn21jgfxacx1azvz7iq7rl8k7jyj666q8xk3z6m839gw";
-    aarch64-darwin = "1inq6v6sz5zv3v3zvhpbhzf1lgdfn7lkrb0dz4qr7yw6wfxln2v4";
+    x86_64-linux = "0vkk97yjs82nwv57yp0sp8snmj70bvzbd1x2lqnjsvnl5g5najns";
+    aarch64-linux = "1ijw20nzlzislsdj0s36fgjzf6vbhjh4m7sp2zhbg8p4kqqpr1mn";
+    aarch64-darwin = "04lpqcfi0g8ax20hhfa7ikq0lq407mw0322qw8lraw44pg22c1p1";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/xenos76/kubectl-crdlist/releases/download/0.3.0/kubectl-crdlist_0.3.0_Linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/xenos76/kubectl-crdlist/releases/download/0.3.0/kubectl-crdlist_0.3.0_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/xenos76/kubectl-crdlist/releases/download/0.3.0/kubectl-crdlist_0.3.0_Darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/xenos76/kubectl-crdlist/releases/download/0.3.0/kubectl-crdlist_0.3.0_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/xenos76/kubectl-crdlist/releases/download/0.4.0/kubectl-crdlist_0.4.0_Linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/xenos76/kubectl-crdlist/releases/download/0.4.0/kubectl-crdlist_0.4.0_Linux_arm64.tar.gz";
+    aarch64-darwin = "https://github.com/xenos76/kubectl-crdlist/releases/download/0.4.0/kubectl-crdlist_0.4.0_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "kubectl-crdlist";
-  version = "0.3.0";
+  version = "0.4.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -35,8 +33,10 @@ stdenvNoCC.mkDerivation {
   nativeBuildInputs = [ installShellFiles ];
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/bin
     cp -vr ./kubectl-crdlist $out/bin/kubectl-crdlist
+    runHook postInstall
   '';
 
   meta = {
@@ -49,7 +49,6 @@ stdenvNoCC.mkDerivation {
     platforms = [
       "aarch64-darwin"
       "aarch64-linux"
-      "x86_64-darwin"
       "x86_64-linux"
     ];
   };
