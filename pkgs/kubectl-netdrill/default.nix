@@ -9,22 +9,20 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "0v6rh8cqhnxy9zk0nidpi0lxcnrb3n6yjncwlggl75cdlcl8gy8b";
-    aarch64-linux = "07yqz3v7bczawyx9hq84nmn469lk8bvasb2r610mbpdxnb2ixzaq";
-    x86_64-darwin = "0la0r0yic47zg1d79l9gxnmvr865hbc1dgmnkxl2vgc6rgxj2wi1";
-    aarch64-darwin = "1bqd1aqwz71j520yyslf9c3fznjr4d74w1f3g3y62yh52rxd2lc2";
+    x86_64-linux = "1gfazsri3smb2qd0pfxq9g1jsxswdn3qad67z7h2ryp5v5n8yvp5";
+    aarch64-linux = "0pajqh5i9qnj95b9fqlwvgkf3xlkk1nswva26s38j8z5kjhxss97";
+    aarch64-darwin = "0s42qcxlzr8lkrmgf7adjxg2pk1d769faffn7lgwd19l3i6g19sn";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.2/kubectl-netdrill_0.3.2_Linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.2/kubectl-netdrill_0.3.2_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.2/kubectl-netdrill_0.3.2_Darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.2/kubectl-netdrill_0.3.2_Darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.3/kubectl-netdrill_0.3.3_Linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.3/kubectl-netdrill_0.3.3_Linux_arm64.tar.gz";
+    aarch64-darwin = "https://github.com/xenos76/kubectl-netdrill/releases/download/0.3.3/kubectl-netdrill_0.3.3_Darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "kubectl-netdrill";
-  version = "0.3.2";
+  version = "0.3.3";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -43,6 +41,7 @@ stdenvNoCC.mkDerivation {
     installManPage manpages/kubectl-netdrill-pod.1.gz
     installManPage manpages/kubectl-netdrill-debug.1.gz
     installManPage manpages/kubectl-netdrill-deployment.1.gz
+    installManPage manpages/kubectl-netdrill-mcp.1.gz
     installShellCompletion --cmd kubectl-netdrill \
     --bash <($out/bin/kubectl-netdrill completion bash) \
     --fish <($out/bin/kubectl-netdrill completion fish) \
@@ -60,7 +59,6 @@ stdenvNoCC.mkDerivation {
     platforms = [
       "aarch64-darwin"
       "aarch64-linux"
-      "x86_64-darwin"
       "x86_64-linux"
     ];
   };
