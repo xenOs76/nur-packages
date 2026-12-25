@@ -5,16 +5,21 @@
 # Having pkgs default to <nixpkgs> is fine though, and it lets you use short
 # commands such as:
 #     nix-build -A mypackage
-{pkgs ? import <nixpkgs> {}}: {
+{
+  pkgs ? import <nixpkgs> { },
+}:
+{
   # The `lib`, `modules`, and `overlays` names are special
-  lib = import ./lib {inherit pkgs;}; # functions
+  lib = import ./lib { inherit pkgs; }; # functions
   modules = import ./modules; # NixOS modules
   overlays = import ./overlays; # nixpkgs overlays
 
-  example-package = pkgs.callPackage ./pkgs/example-package {};
-  https-wrench = pkgs.callPackage ./pkgs/https-wrench {};
-  kubectl-netshoot = pkgs.callPackage ./pkgs/kubectl-netshoot {};
-  kubectl-netdrill = pkgs.callPackage ./pkgs/kubectl-netdrill {};
-  kubectl-crdlist = pkgs.callPackage ./pkgs/kubectl-crdlist {};
-  aws-probe = pkgs.callPackage ./pkgs/aws-probe {};
+  example-package = pkgs.callPackage ./pkgs/example-package { };
+
+  aws-probe = pkgs.callPackage ./pkgs/aws-probe { };
+  errant = pkgs.callPackage ./pkgs/errant { };
+  https-wrench = pkgs.callPackage ./pkgs/https-wrench { };
+  kubectl-crdlist = pkgs.callPackage ./pkgs/kubectl-crdlist { };
+  kubectl-netdrill = pkgs.callPackage ./pkgs/kubectl-netdrill { };
+  kubectl-netshoot = pkgs.callPackage ./pkgs/kubectl-netshoot { };
 }
