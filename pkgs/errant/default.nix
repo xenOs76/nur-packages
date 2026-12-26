@@ -9,18 +9,18 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "3ae40c90add46ddf498582941b6af7435616bd42d58e65a6c238433dee14eada";
-    aarch64-linux = "6c6a90d7540b19a2b4301a7651c533f9f8de6a422c9773371267c29123db28d0";
+    x86_64-linux = "0kwwpivy0wc09dvcbhcnplsw75sibkzpqhlxc6amg5f5hpwc2ni9";
+    aarch64-linux = "1hqg3zsyf94nwwn7i0z1qvd3ryb1fz40gcq9gbvx6v2pyv2bhv3k";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/xenOs76/errant/releases/download/0.2.0/errant_0.2.0_Linux_x86_64.tar.gz";
-    aarch64-linux = "https://github.com/xenOs76/errant/releases/download/0.2.0/errant_0.2.0_Linux_arm64.tar.gz";
+    x86_64-linux = "https://github.com/xenOs76/errant/releases/download/0.2.1/errant_0.2.1_Linux_x86_64.tar.gz";
+    aarch64-linux = "https://github.com/xenOs76/errant/releases/download/0.2.1/errant_0.2.1_Linux_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "errant";
-  version = "0.2.0";
+  version = "0.2.1";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
